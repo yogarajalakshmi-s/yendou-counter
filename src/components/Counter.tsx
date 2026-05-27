@@ -67,7 +67,7 @@ export function Counter() {
           position="relative"
           overflow="hidden"
           height="20px"
-          minW="2ch"
+          minW={`${String(Math.abs(count)).length + (count < 0 ? 1 : 0)}ch`}
           display="flex"
           alignItems="center"
         >
