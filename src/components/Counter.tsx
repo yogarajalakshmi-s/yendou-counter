@@ -1,8 +1,9 @@
 import { Box, Button, Text, useToast } from '@chakra-ui/react'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { useCounter } from '../hooks/useCounter'
 import { CounterToast } from './CounterToast'
 
+const MotionText = motion(Text)
 const TOAST_ID = 'counter-increment'
 
 export function Counter() {
@@ -48,15 +49,34 @@ export function Counter() {
       >
         Current count
       </Text>
-      <Text
-        fontFamily="'DM Mono', monospace"
-        fontSize="sm"
-        fontWeight="500"
-        color="white"
+
+      {/* Flip animation container */}
+      <Box
+        position="relative"
+        overflow="hidden"
+        height="20px"
         minW="2ch"
+        display="flex"
+        alignItems="center"
       >
-        {count}
-      </Text>
+        <AnimatePresence mode="popLayout">
+          <MotionText
+            key={count}
+            initial={{ y: 12, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -12, opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            fontFamily="'DM Mono', monospace"
+            fontSize="sm"
+            fontWeight="500"
+            color="white"
+            position="absolute"
+          >
+            {count}
+          </MotionText>
+        </AnimatePresence>
+      </Box>
+
       <Button
         onClick={handleIncrement}
         size="sm"
