@@ -1,6 +1,6 @@
 import { Box, Text } from '@chakra-ui/react'
 import { motion } from 'framer-motion'
-import { Counter } from './Counter'
+import { Counter } from './components/Counter'
 
 const MotionBox = motion(Box)
 
