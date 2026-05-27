@@ -6,9 +6,10 @@ const MotionBox = motion(Box)
 
 interface CounterToastProps {
   count: number
+  label?: string
 }
 
-export function CounterToast({ count }: CounterToastProps) {
+export function CounterToast({ count, label = 'Incremented' }: CounterToastProps) {
   return (
     <MotionBox
       initial={{ opacity: 0, y: 12, scale: 0.97 }}

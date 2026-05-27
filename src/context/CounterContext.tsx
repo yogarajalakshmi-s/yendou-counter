@@ -5,10 +5,12 @@ import {
     useCallback,
     type ReactNode,
 } from 'react'
-
+  
 interface CounterContextValue {
     count: number
     increment: () => void
+    decrement: () => void
+    reset: () => void
 }
   
 const CounterContext = createContext<CounterContextValue | null>(null)
@@ -20,12 +22,12 @@ interface CounterProviderProps {
 export function CounterProvider({ children }: CounterProviderProps) {
     const [count, setCount] = useState<number>(0)
   
-    const increment = useCallback(() => {
-      setCount((prev) => prev + 1)
-    }, [])
+    const increment = useCallback(() => setCount((prev) => prev + 1), [])
+    const decrement = useCallback(() => setCount((prev) => prev - 1), [])
+    const reset = useCallback(() => setCount(0), [])
   
     return (
-      <CounterContext.Provider value={{ count, increment }}>
+      <CounterContext.Provider value={{ count, increment, decrement, reset }}>
         {children}
       </CounterContext.Provider>
     )
