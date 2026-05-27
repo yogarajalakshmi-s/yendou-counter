@@ -9,7 +9,7 @@ interface CounterToastProps {
   label?: string
 }
 
-export function CounterToast({ count, label = 'Incremented' }: CounterToastProps) {
+export function CounterToast({ count }: CounterToastProps) {
   return (
     <MotionBox
       initial={{ opacity: 0, y: 12, scale: 0.97 }}
